@@ -1,0 +1,23 @@
+filters:
+  and:
+    - type == "source"
+views:
+  - type: table
+    name: All sources
+    order:
+      - file.name
+      - year
+      - publication
+      - status
+      - projects
+    sort:
+      - property: year
+        direction: DESC
+  - type: table
+    name: Needs check
+    filters:
+      and:
+        - file.hasTag("needs-check")
+    order:
+      - file.name
+      - status
